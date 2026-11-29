@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="memories">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adventurers Guild — Хроніки гільдій</title>
+
+  <!-- Поетична типографіка з повною підтримкою української кирилиці -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Мобільне затемнення сайдбару -->
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar(false)"></div>
+
+    <!-- ======================================================================
+         ЛІВА ПАНЕЛЬ НАВІГАЦІЇ (TWILIGHT FOREST SIDEBAR)
+         ====================================================================== -->
+    <aside id="sidebar" class="sidebar" aria-label="Навігація системи">
+      <div class="sidebar-brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <path d="M16 4C9.9 4 5 8.9 5 15c0 4.8 3.1 8.9 7.4 10.4" stroke="#DFBC74" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M16 4c6.1 0 11 4.9 11 11 0 4.8-3.1 8.9-7.4 10.4" stroke="#DFBC74" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="2 2.5"/>
+            <line x1="16" y1="22" x2="16" y2="29" stroke="#DFBC74" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M16 8.5c1.5 2.4 1.5 4.6 0 6.2-1.5-1.6-1.5-3.8 0-6.2z" fill="#7EB2E6"/>
+            <path d="M22.2 13c-1.8 2-3.9 2.7-6 1.8 1.1-1.9 3.2-2.6 6-1.8z" fill="#7EB2E6"/>
+            <path d="M9.8 13c2.8-.8 4.9-.1 6 1.8-2.1.9-4.2.2-6-1.8z" fill="#7EB2E6"/>
+            <path d="M20 20.5c-2.4-.7-3.8-2.4-3.8-4.7 2.1.7 3.5 2.4 3.8 4.7z" fill="#B6AEE0"/>
+            <path d="M12 20.5c.3-2.3 1.7-4 3.8-4.7 0 2.3-1.4 4-3.8 4.7z" fill="#B6AEE0"/>
+            <circle cx="16" cy="15.2" r="2" fill="#F2D79B"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Adventurers Guild</div>
+          <div class="brand-sub">Хроніки гільдій · Портал пригод</div>
+        </div>
+      </div>
+
+      <!-- Перемикач 6 ролей -->
+      <div class="sidebar-role-box">
+        <label for="roleSelect" class="sidebar-role-label">✦ Активна роль</label>
+        <div class="role-pill">
+          <span class="role-dot"></span>
+          <select id="roleSelect" class="role-select" onchange="changeRole(this.value)">
+            <option value="admin">Адміністратор</option>
+            <option value="guild_leader">Лідер гільдії</option>
+            <option value="team_captain">Капітан команди</option>
+            <option value="instructor">Інструктор</option>
+            <option value="adventurer">Шукач пригод</option>
+            <option value="judge">Суддя</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 9 пунктів меню -->
+      <nav id="sidebarNav" class="sidebar-nav"></nav>
+
+      <!-- Нижня панель сайдбару -->
+      <div class="sidebar-footer">
+        <div style="font-size:11.5px; color:var(--sidebar-muted); display:flex; align-items:center; gap:7px;">
+          <span style="width:7px; height:7px; border-radius:50%; background:#7EB2E6; box-shadow:0 0 8px #7EB2E6; display:inline-block;"></span>
+          <span>Хроніки активні • Онлайн</span>
+        </div>
+        <button class="sidebar-reset-btn" onclick="refreshData()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          Оновити дані
+        </button>
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         ОСНОВНА РОБОЧА ОБЛАСТЬ
+         ====================================================================== -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle-btn" onclick="toggleSidebar(true)" aria-label="Меню">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 id="pageTitle" class="page-title">Огляд гільдій</h1>
+            <p id="pageSubtitle" class="page-subtitle">Єдине середовище для управління діяльністю гільдій</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div id="rolePermBadge" class="role-perm-pill"></div>
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Перемкнути тему оформлення">
+            <span id="themeIcon">🌠</span>
+            <span id="themeLabel">Метеоритний дощ</span>
+          </button>
+          <button id="primaryCtaBtn" class="btn btn-primary" onclick="handlePrimaryCta()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span id="primaryCtaLabel">Додати запис</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="viewContainer" class="content-wrapper"></main>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       МОДАЛЬНЕ ВІКНО ДЛЯ ДОДАВАННЯ / РЕДАГУВАННЯ ЗАПИСІВ
+       ======================================================================== -->
+  <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle" class="modal-title">Новий запис</h2>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal()" aria-label="Закрити">✕</button>
+      </div>
+      <div id="formError" class="form-error"></div>
+      <form id="modalForm" onsubmit="handleModalSubmit(event)">
+        <div id="modalFields" class="form-grid"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal()">Скасувати</button>
+          <button type="submit" class="btn btn-primary">✦ Зберегти</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Сповіщення Toast -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
