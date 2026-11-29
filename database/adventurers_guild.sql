@@ -2,12 +2,12 @@
 -- PostgreSQL database dump
 --
 
-\restrict 2bAHW4A93W20LKi0e1CuNewspQ7kYEOe9vKzlUwr1LGsWcKhzqrLOkc9nt3TH6L
+\restrict 8oqiQqlVYYhoUWOL3t7DNWHPCWT8D4AMcaRtiqzQ5bW3cbL1GPQesIzgAV3walI
 
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
 
--- Started on 2026-11-28 23:38:39
+-- Started on 2026-11-29 14:15:14
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -157,7 +157,7 @@ ALTER SEQUENCE public.expedition_participants_expedition_participant_id_seq OWNE
 
 CREATE TABLE public.expeditions (
     expedition_id integer NOT NULL,
-    organiser_guild_id integer NOT NULL,
+    organizer_guild_id integer CONSTRAINT expeditions_organiser_guild_id_not_null NOT NULL,
     title character varying(150) NOT NULL,
     start_date date NOT NULL,
     end_date date,
@@ -324,7 +324,7 @@ CREATE TABLE public.teams (
     team_id integer NOT NULL,
     guild_id integer NOT NULL,
     name character varying(100) NOT NULL,
-    create_date date NOT NULL
+    created_date date CONSTRAINT teams_create_date_not_null NOT NULL
 );
 
 
@@ -628,17 +628,18 @@ COPY public.artifact_awards (award_id, artifact_id, guild_id, team_id, tournamen
 1	1	1	\N	\N	1	2024-07-19
 2	2	1	\N	1	\N	2024-09-16
 3	6	1	\N	\N	5	2025-11-20
-4	9	1	\N	8	\N	2026-06-26
 5	3	2	\N	\N	2	2025-02-16
 6	13	2	\N	2	\N	2025-01-21
-7	4	\N	1	1	\N	2024-09-16
-8	7	\N	1	2	\N	2025-01-21
-9	12	\N	1	8	\N	2026-06-26
-10	5	\N	5	2	\N	2025-01-21
 11	8	\N	5	\N	7	2026-06-11
-12	10	\N	7	3	\N	2025-04-11
-13	11	\N	8	4	\N	2025-07-23
 14	14	\N	9	5	\N	2025-10-19
+7	4	\N	1	\N	3	2025-05-21
+10	5	\N	5	5	\N	2025-10-19
+8	7	\N	1	7	\N	2026-04-15
+4	9	1	\N	9	\N	2026-09-06
+12	10	\N	7	6	\N	2026-01-31
+13	11	\N	8	8	\N	2026-06-26
+9	12	\N	1	10	\N	2026-10-31
+15	15	\N	5	2	\N	2025-01-21
 \.
 
 
@@ -663,6 +664,8 @@ COPY public.artifacts (artifact_id, name, rarity, value, discovered_expedition_i
 12	Чаша Мудрості Древніх	Рідкісний	3300.00	8
 13	Сфера Грозової Хмари	Звичайний	1100.00	2
 14	Кинжал Слідопита	Звичайний	600.00	\N
+15	Спис Крижаного Дракона	Легендарний	4800.00	2
+16	Загублена Сфера Часу	Рідкісний	2200.00	6
 \.
 
 
@@ -708,6 +711,7 @@ COPY public.expedition_participants (expedition_participant_id, expedition_id, m
 33	10	1
 34	10	2
 35	10	4
+36	6	4
 \.
 
 
@@ -717,7 +721,7 @@ COPY public.expedition_participants (expedition_participant_id, expedition_id, m
 -- Data for Name: expeditions; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.expeditions (expedition_id, organiser_guild_id, title, start_date, end_date, status) FROM stdin;
+COPY public.expeditions (expedition_id, organizer_guild_id, title, start_date, end_date, status) FROM stdin;
 1	1	Шлях до Кришталевих Печер	2024-07-10	2024-07-18	Completed
 2	2	Експедиція в Крижану Пустку	2025-02-05	2025-02-15	Completed
 3	3	Пошуки Загубленого Храму Фенікса	2025-05-12	2025-05-20	Completed
@@ -748,6 +752,7 @@ COPY public.guilds (guild_id, name, founded_date, leader_member_id) FROM stdin;
 8	Багряний Світанок	2023-04-01	17
 9	Хранителі Древніх	2018-12-05	18
 10	Мисливці на Чудовиськ	2023-09-12	20
+11	Самотні Мандрівники	2026-11-01	\N
 \.
 
 
@@ -814,6 +819,8 @@ COPY public.team_members (team_member_id, team_id, member_id, is_captain, joined
 24	11	16	f	2023-02-12
 25	12	18	t	2020-12-01
 26	12	19	f	2020-12-05
+27	13	5	t	2022-01-15
+28	14	4	t	2023-05-10
 \.
 
 
@@ -823,7 +830,7 @@ COPY public.team_members (team_member_id, team_id, member_id, is_captain, joined
 -- Data for Name: teams; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.teams (team_id, guild_id, name, create_date) FROM stdin;
+COPY public.teams (team_id, guild_id, name, created_date) FROM stdin;
 1	1	Авангард Срібла	2020-06-01
 2	1	Сталь і Полум’я	2020-09-15
 3	1	Клинки Світанку	2021-03-10
@@ -836,6 +843,8 @@ COPY public.teams (team_id, guild_id, name, create_date) FROM stdin;
 10	6	Зоряні Мандрівники	2022-07-01
 11	7	Штормовий Вітер	2023-02-10
 12	9	Вартові Руїн	2020-12-01
+13	2	Снігові Барси	2022-01-15
+14	2	Північне Сяйво	2023-05-10
 \.
 
 
@@ -873,6 +882,13 @@ COPY public.tournament_teams (tournament_team_id, tournament_id, team_id, placem
 25	9	10	2
 26	10	7	1
 27	10	8	2
+28	8	7	2
+29	11	1	\N
+30	11	2	\N
+31	11	3	\N
+32	11	5	\N
+33	11	6	\N
+34	11	13	\N
 \.
 
 
@@ -893,6 +909,8 @@ COPY public.tournaments (tournament_id, organizer_guild_id, name, held_date, sta
 8	8	Світанковий Турнір Честі	2026-06-25	Completed
 9	9	Випробування Древніх Руїн	2026-09-05	Completed
 10	10	Осіннє Полювання Чемпіонів	2026-10-30	Completed
+11	1	Зимовий Кубок Крижаної Вежі	2026-12-20	Planned
+12	3	Весняний Турнір Попелу	2026-03-15	Cancelled
 \.
 
 
@@ -940,6 +958,8 @@ COPY public.training_sessions (session_id, guild_id, topic, session_date, status
 10	6	Орієнтування за зірками та картографія	2026-09-22	Completed
 11	7	Повітряна розвідка та акробатика	2026-10-11	Cancelled
 12	9	Читання стародавніх рун	2026-12-05	Planned
+13	2	Маскування в осінньому лісі	2026-09-20	Completed
+14	2	Нічне орієнтування без смолоскипів	2026-09-28	Completed
 \.
 
 
@@ -949,7 +969,7 @@ COPY public.training_sessions (session_id, guild_id, topic, session_date, status
 -- Name: artifact_awards_award_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.artifact_awards_award_id_seq', 14, true);
+SELECT pg_catalog.setval('public.artifact_awards_award_id_seq', 15, true);
 
 
 --
@@ -958,7 +978,7 @@ SELECT pg_catalog.setval('public.artifact_awards_award_id_seq', 14, true);
 -- Name: artifacts_artifact_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.artifacts_artifact_id_seq', 14, true);
+SELECT pg_catalog.setval('public.artifacts_artifact_id_seq', 16, true);
 
 
 --
@@ -967,7 +987,7 @@ SELECT pg_catalog.setval('public.artifacts_artifact_id_seq', 14, true);
 -- Name: expedition_participants_expedition_participant_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.expedition_participants_expedition_participant_id_seq', 35, true);
+SELECT pg_catalog.setval('public.expedition_participants_expedition_participant_id_seq', 36, true);
 
 
 --
@@ -985,7 +1005,7 @@ SELECT pg_catalog.setval('public.expeditions_expedition_id_seq', 10, true);
 -- Name: guilds_guild_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.guilds_guild_id_seq', 10, true);
+SELECT pg_catalog.setval('public.guilds_guild_id_seq', 11, true);
 
 
 --
@@ -1003,7 +1023,7 @@ SELECT pg_catalog.setval('public.members_member_id_seq', 20, true);
 -- Name: team_members_team_member_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.team_members_team_member_id_seq', 26, true);
+SELECT pg_catalog.setval('public.team_members_team_member_id_seq', 28, true);
 
 
 --
@@ -1012,7 +1032,7 @@ SELECT pg_catalog.setval('public.team_members_team_member_id_seq', 26, true);
 -- Name: teams_team_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.teams_team_id_seq', 12, true);
+SELECT pg_catalog.setval('public.teams_team_id_seq', 14, true);
 
 
 --
@@ -1021,7 +1041,7 @@ SELECT pg_catalog.setval('public.teams_team_id_seq', 12, true);
 -- Name: tournament_teams_tournament_team_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.tournament_teams_tournament_team_id_seq', 27, true);
+SELECT pg_catalog.setval('public.tournament_teams_tournament_team_id_seq', 34, true);
 
 
 --
@@ -1030,7 +1050,7 @@ SELECT pg_catalog.setval('public.tournament_teams_tournament_team_id_seq', 27, t
 -- Name: tournaments_tournament_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.tournaments_tournament_id_seq', 10, true);
+SELECT pg_catalog.setval('public.tournaments_tournament_id_seq', 12, true);
 
 
 --
@@ -1048,7 +1068,7 @@ SELECT pg_catalog.setval('public.training_reviews_review_id_seq', 15, true);
 -- Name: training_sessions_session_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.training_sessions_session_id_seq', 12, true);
+SELECT pg_catalog.setval('public.training_sessions_session_id_seq', 14, true);
 
 
 --
@@ -1231,11 +1251,11 @@ CREATE INDEX idx_artifact_awards_owner ON public.artifact_awards USING btree (gu
 
 
 --
--- TOC entry 4898 (class 1259 OID 17122)
+-- TOC entry 4898 (class 1259 OID 17127)
 -- Name: idx_expeditions_status_start; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX idx_expeditions_status_start ON public.expeditions USING btree (status, start_date, organiser_guild_id);
+CREATE INDEX idx_expeditions_status_start ON public.expeditions USING btree (status, start_date, organizer_guild_id);
 
 
 --
@@ -1356,7 +1376,7 @@ ALTER TABLE ONLY public.expedition_participants
 --
 
 ALTER TABLE ONLY public.expeditions
-    ADD CONSTRAINT expeditions_organiser_guild_id_fkey FOREIGN KEY (organiser_guild_id) REFERENCES public.guilds(guild_id) ON DELETE CASCADE;
+    ADD CONSTRAINT expeditions_organiser_guild_id_fkey FOREIGN KEY (organizer_guild_id) REFERENCES public.guilds(guild_id) ON DELETE CASCADE;
 
 
 --
@@ -1458,11 +1478,11 @@ ALTER TABLE ONLY public.training_sessions
     ADD CONSTRAINT training_sessions_guild_id_fkey FOREIGN KEY (guild_id) REFERENCES public.guilds(guild_id) ON DELETE CASCADE;
 
 
--- Completed on 2026-11-28 23:38:40
+-- Completed on 2026-11-29 14:15:15
 
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 2bAHW4A93W20LKi0e1CuNewspQ7kYEOe9vKzlUwr1LGsWcKhzqrLOkc9nt3TH6L
+\unrestrict 8oqiQqlVYYhoUWOL3t7DNWHPCWT8D4AMcaRtiqzQ5bW3cbL1GPQesIzgAV3walI
 
