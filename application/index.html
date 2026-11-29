@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Adventurers Guild — Хроніки гільдій (Стиль Фрірен)</title>
+  <title>Adventurers Guild — Хроніки гільдій</title>
 
   <!-- Поетична типографіка з повною підтримкою української кирилиці -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
-
 
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -24,13 +23,10 @@
     <aside id="sidebar" class="sidebar" aria-label="Навігація системи">
       <div class="sidebar-brand">
         <div class="brand-emblem" aria-hidden="true">
-          <!-- Герб у стилі золотий перстень посоха + квітка Блакитно-місячної трави -->
           <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
-            <!-- Золотий півмісяць / кільце посоха -->
             <path d="M16 4C9.9 4 5 8.9 5 15c0 4.8 3.1 8.9 7.4 10.4" stroke="#DFBC74" stroke-width="1.7" stroke-linecap="round"/>
             <path d="M16 4c6.1 0 11 4.9 11 11 0 4.8-3.1 8.9-7.4 10.4" stroke="#DFBC74" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="2 2.5"/>
             <line x1="16" y1="22" x2="16" y2="29" stroke="#DFBC74" stroke-width="1.8" stroke-linecap="round"/>
-            <!-- Квітка Блакитно-місячної трави (Blue-Moon Weed) -->
             <path d="M16 8.5c1.5 2.4 1.5 4.6 0 6.2-1.5-1.6-1.5-3.8 0-6.2z" fill="#7EB2E6"/>
             <path d="M22.2 13c-1.8 2-3.9 2.7-6 1.8 1.1-1.9 3.2-2.6 6-1.8z" fill="#7EB2E6"/>
             <path d="M9.8 13c2.8-.8 4.9-.1 6 1.8-2.1.9-4.2.2-6-1.8z" fill="#7EB2E6"/>
@@ -41,7 +37,7 @@
         </div>
         <div>
           <div class="brand-title">Adventurers Guild</div>
-          <div class="brand-sub">Хроніки гільдій · Ера після Короля Демонів</div>
+          <div class="brand-sub">Хроніки гільдій · Портал пригод</div>
         </div>
       </div>
 
@@ -68,11 +64,11 @@
       <div class="sidebar-footer">
         <div style="font-size:11.5px; color:var(--sidebar-muted); display:flex; align-items:center; gap:7px;">
           <span style="width:7px; height:7px; border-radius:50%; background:#7EB2E6; box-shadow:0 0 8px #7EB2E6; display:inline-block;"></span>
-          <span>13 таблиць • Гримуар БД</span>
+          <span>Хроніки активні • Онлайн</span>
         </div>
-        <button class="sidebar-reset-btn" onclick="resetDemoData()">
+        <button class="sidebar-reset-btn" onclick="refreshData()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-          Скинути демо-дані
+          Оновити дані
         </button>
       </div>
     </aside>
@@ -132,9 +128,6 @@
   <!-- Сповіщення Toast -->
   <div id="toastContainer" class="toast-container"></div>
 
-  <!-- ========================================================================
-       JAVASCRIPT: 13 ТАБЛИЦЬ БД, 6 РОЛЕЙ, ЕКРАН СУДДІ, 15+1 SQL-ЗАПИТІВ
-       ======================================================================== -->
   <script src="app.js"></script>
 </body>
 </html>

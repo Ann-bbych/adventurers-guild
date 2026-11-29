@@ -1,5 +1,6 @@
+
 /* ==========================================================================
-   1. FRIEREN: BEYOND JOURNEY'S END — DESIGN TOKENS (2 АТМОСФЕРНІ ТЕМИ)
+   2 АТМОСФЕРНІ ТЕМИ
    ========================================================================== */
 :root,
 [data-theme="memories"] {
@@ -32,7 +33,7 @@
   --accent-sage: #4E6E5D;
   --accent-sage-soft: rgba(78, 110, 93, 0.13);
 
-  /* Сріблясто-лавандовий серпанок Фрірен */
+  /* Сріблясто-лавандовий серпанок */
   --accent-lavender: #7E7AA8;
   --accent-lavender-soft: rgba(126, 122, 168, 0.13);
 
@@ -679,7 +680,7 @@ button, input, select, textarea {
 .badge-success { background: var(--success-soft); color: var(--success); border-color: rgba(63, 122, 94, 0.35); }
 
 /* ==========================================================================
-   5. OVERVIEW (SERENE FRIEREN DASHBOARD)
+   5. OVERVIEW 
    ========================================================================== */
 .kpi-grid {
   display: grid;
@@ -1117,7 +1118,7 @@ tbody tr:hover {
 }
 
 /* ==========================================================================
-   8. ANALYTICS (15 + #18 SQL QUERIES)
+   8. ANALYTICS & REPORTS
    ========================================================================== */
 .analytics-layout {
   display: grid;
@@ -1203,23 +1204,6 @@ tbody tr:hover {
   border-color: transparent;
   color: #1E2A30;
 }
-
-.sql-code-box {
-  background: #141B26;
-  color: #E5E9F0;
-  border: 1px solid rgba(197, 160, 89, 0.35);
-  border-radius: var(--radius-md);
-  padding: 16px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 12.5px;
-  line-height: 1.65;
-  overflow-x: auto;
-  margin-top: 14px;
-  white-space: pre;
-}
-
-.sql-kw { color: #DFBC74; font-weight: 700; }
-.sql-fn { color: #7EB2E6; }
 
 .inline-bar-wrap {
   display: flex;
@@ -1387,3 +1371,4 @@ tbody tr:hover {
   .kpi-grid, .steps-strip, .form-grid { grid-template-columns: 1fr; }
   .page-title { font-size: 22px; }
 }
+
