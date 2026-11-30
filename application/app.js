@@ -136,12 +136,13 @@ async function loadFromServer() {
   } catch (err) {
     console.error(err);
     showToast('Помилка підключення до сервера: ' + err.message);
+    return false;
   }
+  return true;
 }
 
 async function refreshData() {
-  await loadFromServer();
-  showToast('Дані оновлено.');
+  if (await loadFromServer()) showToast('Дані оновлено.');
 }
 
 const canAdd = key => ROLES[currentRole].canAdd.includes(key);
@@ -863,6 +864,7 @@ function renderTournaments() {
       ${editable ? `
         <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;">
           <button class="btn btn-primary" onclick="confirmTournamentResults(${tour.tournament_id})">✦ Завершити турнір</button>
+          <button class="btn btn-secondary" onclick="changeEventStatus('tournaments', ${tour.tournament_id}, 'Cancelled')">Скасувати</button>
         </div>
         <div class="footnote">* Щоб завершити турнір, необхідно вказати підсумкове місце для кожної команди-учасниці.</div>
       ` : ''}
@@ -1085,7 +1087,7 @@ function renderExpeditions() {
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>Назва подорожі</th><th>Гільдія-організатор</th><th>Період</th><th>Статус</th><th>Учасники</th><th>Склад</th></tr>
+          <tr><th>Назва подорожі</th><th>Гільдія-організатор</th><th>Період</th><th>Статус</th><th>Учасники</th><th>Склад</th><th>Дії</th></tr>
         </thead>
         <tbody>
           ${list.map(e => {
@@ -1099,6 +1101,7 @@ function renderExpeditions() {
                 <td>${statusBadge(e.status)}</td>
                 <td>${eps.length} уч.</td>
                 <td>${gCnt > 1 ? `<span class="badge badge-gold">✦ Міжгільдійна (${gCnt})</span>` : `<span class="badge badge-muted">Одна гільдія</span>`}</td>
+                <td>${e.status === 'Planned' && ['admin','guild_leader'].includes(currentRole) ? eventButtons('expeditions', e.expedition_id) : '—'}</td>
               </tr>`;
           }).join('')}
         </tbody>
@@ -1198,7 +1201,7 @@ function renderTraining() {
     ${tab === 'sessions' ? `
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Тема</th><th>Гільдія</th><th>Дата</th><th>Статус</th><th>Середня оцінка</th></tr></thead>
+          <thead><tr><th>Тема</th><th>Гільдія</th><th>Дата</th><th>Статус</th><th>Середня оцінка</th><th>Дії</th></tr></thead>
           <tbody>
             ${db.training_sessions.map(s => {
               const revs = db.training_reviews.filter(r => r.session_id === s.session_id);
@@ -1210,6 +1213,7 @@ function renderTraining() {
                   <td>${s.session_date}</td>
                   <td>${statusBadge(s.status)}</td>
                   <td>${avg ? `${starsHtml(avg)} <span style="font-size:12px; color:var(--text-secondary)">(${avg})</span>` : '<span style="color:var(--text-secondary)">—</span>'}</td>
+                  <td>${s.status === 'Planned' && ['admin','instructor'].includes(currentRole) ? eventButtons('training', s.session_id) : '—'}</td>
                 </tr>`;
             }).join('')}
           </tbody>
@@ -1478,3 +1482,24 @@ window.addEventListener('DOMContentLoaded', () => {
   loadFromServer();
 });
 
+
+// Операції життєвого циклу, які вже передбачені SQL-скриптом operations.sql.
+function eventButtons(kind, id) {
+  return `<button class="btn btn-secondary btn-sm" onclick="changeEventStatus('${kind}', ${id}, 'Completed')">Завершити</button> <button class="btn btn-secondary btn-sm" onclick="changeEventStatus('${kind}', ${id}, 'Cancelled')">Скасувати</button>`;
+}
+async function changeEventStatus(kind, id, status) {
+  if (!confirm(status === 'Completed' ? 'Завершити подію?' : 'Скасувати подію?')) return;
+  const data = {status};
+  if (kind === 'expeditions' && status === 'Completed') {
+    const end = prompt('Дата завершення (РРРР-ММ-ДД):', new Date().toISOString().slice(0,10));
+    if (end === null) return;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(end)) return showToast('Некоректний формат дати.');
+    data.end_date = end;
+  }
+  try {
+    const res = await fetch(`${API_BASE}/api/events/${kind}/${id}/status`, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || 'Помилка зміни статусу');
+    if (await loadFromServer()) showToast('Статус оновлено.');
+  } catch (err) { showToast('Помилка: ' + err.message); }
+}

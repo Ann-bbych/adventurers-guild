@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: adventurers_guild
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-guild_local_demo}
+    volumes:
+      - guild_db:/var/lib/postgresql
+      - ./database/adventurers_guild.sql:/docker-entrypoint-initdb.d/01-guild.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d adventurers_guild && psql -U postgres -d adventurers_guild -tAc 'SELECT 1 FROM public.guilds LIMIT 1' | grep -q 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  web:
+    build: .
+    environment:
+      PGDATABASE: adventurers_guild
+      PGUSER: postgres
+      PGPASSWORD: ${POSTGRES_PASSWORD:-guild_local_demo}
+      PGHOST: db
+      PGPORT: 5432
+    ports:
+      - "127.0.0.1:5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  guild_db:
