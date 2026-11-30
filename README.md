@@ -8,11 +8,11 @@ Development of a database and information system for managing guilds, their memb
 
 ## Team Members
 
-- **Olya:** ER diagrams and database design.
-- **Ann-bbych:** SQL query development and optimization.
-- **Member 3:** Business analysis, project management, and documentation.
-- **Member 4:** UI/UX design and frontend development.
-- **Member 5:** Backend development, database integration, and deployment.
+- **Olha Tkach:** ER diagrams and database documentation.
+- **Anna Zdravka:** Database implementation and data population.
+- **Anastasia Babych:** Database schema refinement, SQL query development and testing.
+- **Kateryna Sorokina:** UI/UX design and frontend development.
+- **Stanislav Hurniak:** Backend development, database integration, and deployment.
 
 ## Technologies
 
